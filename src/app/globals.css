@@ -1,8 +1,14 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
+  --background: #f9fafb;
+  /* soft gray, like ChatGPT light mode */
   --foreground: #171717;
+  --assistant-bg: #ffffff;
+  --user-bg: #3b82f6;
+  /* Tailwind blue-500 */
+  --code-bg: #1e1e1e;
+  --code-fg: #f5f5f5;
 }
 
 @theme inline {
@@ -16,11 +22,75 @@
   :root {
     --background: #0a0a0a;
     --foreground: #ededed;
+    --assistant-bg: #1a1a1a;
+    --user-bg: #2563eb;
+    /* Tailwind blue-600 for contrast in dark mode */
+    --code-bg: #111827;
+    --code-fg: #f9fafb;
   }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Reset markdown so HTML tags render naturally */
+.markdown>* {
+  all: revert;
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Markdown tweaks for ChatGPT feel */
+.markdown h1,
+.markdown h2,
+.markdown h3 {
+  font-weight: 600;
+  line-height: 1.25;
+  border-bottom: 1px solid #e5e7eb;
+  padding-bottom: 0.25rem;
+}
+
+.markdown ul,
+.markdown ol {
+  padding-left: 1.5rem;
+}
+
+.markdown code {
+  background: var(--code-bg);
+  color: var(--code-fg);
+  padding: 0.2rem 0.4rem;
+  border-radius: 4px;
+  font-size: 0.875em;
+  font-family: var(--font-mono), monospace;
+}
+
+.markdown pre {
+  background: var(--code-bg);
+  color: var(--code-fg);
+  padding: 1rem;
+  border-radius: 8px;
+  overflow-x: auto;
+  font-size: 0.9em;
+  margin: 1rem 0;
+}
+
+/* Chat message styling */
+.message-assistant {
+  background: var(--assistant-bg);
+  padding: 1.25rem;
+  border-radius: 0.75rem;
+  width: 100%;
+}
+
+.message-user {
+  background: var(--user-bg);
+  color: white;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  max-width: 80%;
+  margin-left: auto;
 }
